@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FormularioEjemplosInputs</title>
+    <style>
+        body {
+        font-family: system-ui, -apple-system, sans-serif;
+        background: #c3e3e6;
+        color: #1a1a1a;
+        padding: 2rem 1rem; /*espacio entre el borde y el contenido*/
+        line-height: 1.6;
+        font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+        }
+
+        h1 {
+        text-align: center;
+        margin-bottom: 1.50rem;
+        color: #0c5b62;
+        }
+
+        section {
+        max-width: 700px;
+        min-width: 300px;
+        margin: 20px auto; /*Centra el formulario: 0 margen arriba y abajo // auto margen izquierda y derecha */
+        background: #fbfbfb;
+        border: 3px solid #64bfc7;
+        border-radius: 12px;
+        padding: 2rem 2rem; /*espacio entre el borde y el contenido*/
+        }
+
+        label{
+        display: block;
+        margin-bottom: 0.2rem;
+        font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+    <h1>FORMULARIO: EJEMPLOS INPUTS</h1>
+    <form action="practica-formulario-validaciones.php" method="post">
+        <section>
+            <h2>TEXTO</h2>
+            <hr><br>
+            <!--input type="text"-->
+            <label for="nombre">Nombre:</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Escribe tu nombre"
+                pattern="[A-ZÁÉÍÓÚÑ][a-záéíóúñA-ZÁÉÍÓÚÑ ]*" maxlength="25" required>
+                <!--Inicial en mayúscula + resto letras mayúsculas y minúsculas con acentos + longitud max 25 caracteres + requerido-->
+            <br><br>
+            <label for="apellidos">Apellidos:</label>
+            <input type="text" id="apellidos" name="apellidos" placeholder="Escribe tus apellidos"
+                pattern="[A-ZÁÉÍÓÚÑ][a-záéíóúñA-ZÁÉÍÓÚÑ]+\s[A-ZÁÉÍÓÚÑ][a-záéíóúñA-ZÁÉÍÓÚÑ]*" maxlength="50" required>
+            <br><br>
+
+            <!--input type="password"-->
+            <label for="password">Contraseña:</label>
+            <input type="password" id="password" name="password" placeholder="******" 
+                pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*]).{8,20}"
+                  minlength="8" maxlength="20" required>
+                <!--"Mínimo 8 caracteres, máximo 20, debe incluir: mayúscula, minúscula, número y símbolo (!@#$%^&*)"-->
+                <!--(?=.*[a-z])        → debe tener al menos una minúscula
+                    (?=.*[A-Z])        → debe tener al menos una mayúscula
+                    (?=.*[0-9])        → debe tener al menos un número
+                    (?=.*[!@#$%^&*])   → debe tener al menos un símbolo
+                    .{8,20}            → mínimo 8 caracteres, máximo 20-->
+                    <!--Los (?=...) se llaman lookahead — miran si existe algo en la cadena sin consumir caracteres. -->
+            <br><br>
+
+            <!--input type="search"-->
+            <label for="gbuscar">Buscar en Google:</label>
+            <input type="search" id="gbuscar" name="gbuscar">
+            <br><br>
+
+              <!--TextArea  //  diferentes tamaños-->
+            <label for="mensaje">Mensaje:</label>
+            <textarea id="mensaje" name="mensaje" rows="3" cols="40"
+                placeholder="Escribe aqui tu mensaje" maxlength="200">
+            </textarea>
+            <br><br>
+
+        </section>
+        <section>
+            <h2>NÚMEROS Y RANGOS</h2>
+            <hr><br>
+
+            <!--input type="number"-->
+            <label for="edad">Edad:</label>
+            <input type="number" id="edad" name="edad" min="18" max="100" required>
+            <!--min 18 , para que sea obligatorio ser mayor de edad-->
+            <br><br>
+
+            <!--input type="range"-->
+            <label for="altura">Altura en cm:</label>
+            <input type="range" id="altura" name="altura" min="120" max="200" value="160"
+                oninput="document.getElementById('cm_val').textContent = this.value + ' cm'">
+            <span id="cm_val">160 cm</span>
+            <br><br>
+
+        </section>
+
+        <section>
+            <h2>DATOS CONTACTO</h2>
+            <hr><br>
+
+            <!--input type="tel"-->
+            <label for="telefono">Telefono:</label>
+            <input type="tel" id="telefono" name="telefono" 
+            pattern="6[0-9]{8}" placeholder="666123123"> 
+            <!--pattern: empieza por 6, siguientes del 0 hasta el 9, y son 9 cifras (incluyendo el 6)/ placeholder: es para poner un ejemplo-->
+            <br><br>
+
+            <!--input type="email"-->
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" placeholder="tuemail@gmail.com" 
+            pattern="^[a-zA-Z0-9._%+\-]+@(gmail|hotmail)\.com$" required> 
+            <!-- requisito que termine en gmail o hotmail / .com-->
+            <br><br>
+
+            <!--input type="url"-->
+            <label for="web">Web:</label>
+            <input type="url" id="web" name="web" placeholder="https://www.google.com">
+            <br><br>
+        </section>
+
+        <section>
+            <h2>SELECCIÓN</h2>   
+
+            <!--input type="radio-->
+            <fieldset>    <!--recuadro alrededor-->
+                <legend>Genero</legend>
+                <input type="radio" id="masculino" name="genero" value="masculino">
+                <label  for="masculino">Masculino</label>
+                <br>
+                <input type="radio" id="femenino" name="genero" value="femenino">
+                <label for="femenino">Femenino</label>
+                <br>
+                <input type="radio" id="otro" name="genero" value="otro">
+                <label for="otro">Otro</label>
+            </fieldset>
+            <br><br>
+
+            <!--input type="checkbox-->
+            <fieldset>    <!--recuadro alrededor-->
+                <legend>Intereses</legend>
+                <input type="checkbox" id="deporte" name="deporte" value="Deporte">
+                <label for="deporte">Deportes</label>
+                <br>
+                <input type="checkbox" id="cine" name="cine" value="Cine">
+                <label for="cine">Cine</label>
+                <br>
+                <input type="checkbox" id="musica" name="musica" value="Musica">
+                <label for="musica">Musica</label>
+            </fieldset>
+            <br><br>
+
+            <!--Datalist-->
+            <label for="deportes">Deportes:</label>
+            <input type="text" id="deportes" name="deportes" list="lista-deportes">
+            <datalist id="lista-deportes">
+                <option value="Motociclismo" >
+                <option value="Surf">
+                <option value="Patinaje">
+                <option value="Skii">
+                <option value="Escalada">
+            </datalist>
+            <br><br>
+
+            <!--select + text-->
+
+            <label for="address">Address:</label>
+            <select id="via" name="via">
+                <option value="Via">--Via--</option>
+                <option value="Calle">Calle</option> <!--no es necesario rellenar value-->
+                <option value="Avenida">Avenida</option>
+                <option value="Travesia">Travesia</option>
+                <option value="Plaza">Plaza</option>
+                <option value="Paseo">Paseo</option>
+            </select>
+            <input type="text" id="address" name="address" 
+            pattern="[A-ZÁÉÍÓÚÑ][a-zA-Z0-9\s\-\.]+$" maxlength="25" required><br><br>
+            <!-- mayusculas, acentos,del 0 al 9, Ñ ,minusculas - . logitud maxima 25 caracteres-->
+
+            <!--select-->
+            <label for="pais">País:</label>
+            <select name="pais" id="pais">
+                <option value="">-- Elige un país --</option>
+                <option value="españa">España</option>
+                <option value="francia">Francia</option>
+                <option value="italia">Italia</option>
+                <option value="portugal">Portugal</option>
+            </select>
+            <br><br>
+
+            <!--select multiple-->
+            <label for="comunidad">Comunidad Autónoma:</label>
+            <select name="comunidad" id="comunidad" multiple size="4">
+                <option value="madrid">Madrid</option>
+                <option value="cataluna">Cataluña</option>
+                <option value="andalucia">Andalucía</option>
+                <option value="valencia">Valencia</option>
+                <option value="pais-vasco">País Vasco</option>
+            </select>
+            <br><br>
+
+            <!--Select   //    optgroup - subgrupos-->
+            <label for="ciudad">Ciudad:</label>
+            <select name="ciudad" id="ciudad">
+                <optgroup label="España">
+                    <option value="madrid">Madrid</option>
+                    <option value="barcelona">Barcelona</option>
+                </optgroup>
+                <optgroup label="Italia">
+                    <option value="roma">Roma</option>
+                    <option value="verona">Verona</option>
+                </optgroup>
+            </select>
+
+            <br><br>
+
+        </section>
+
+        <section>
+            <h2>FECHAS Y HORAS</h2>
+
+            <!--input type="date"-->
+            <label for="fecha_nacimiento">Fecha de nacimiento:</label>
+            <input type="date" id="fecha_nacimiento" name="fecha_nacimiento">
+            <br><br>
+
+            <!-- input type= "datetime-local"-->
+            <label for="hora_local">Hora:</label>
+            <input type="datetime-local" id="hora_local" name="hora_local">
+            <br><br>
+
+            <!--input type="time"-->
+            <label for="hora">Hora:</label>
+            <input type="time" id="hora" name="hora">
+            <br><br>
+
+            <!--input type="week"-->
+            <label for="semana">Semana:</label>
+            <input type="week" id="semana" name="semana">
+            <br><br>
+            
+            
+            <!--input type="month"-->
+            <label for="mes">Mes:</label>
+            <input type="month" id="mes" name="mes">
+            <br><br>
+
+        </section>
+
+        <section>
+            <h2>ARCHIVOS Y OTROS</h2>
+            <hr><br>
+            
+            <!--input type="file"-->
+            <label for="archivo">Archivo:</label>
+            <input type="file" id="archivo" name="archivo">
+            <br><br>
+
+            <!--input type="color"-->
+            <label for="colorelegido">Elige un color:</label>
+            <input type="color" id="colorelegido" name="color">
+            <br><br>
+
+            
+            <!--input type="hidden"-->
+            <input type="hidden" id="oculto" name="oculto" value="oculto">
+            <!-- <input type="hidden id="idUser" name="idUser" value="1">-->
+            <br><br>
+
+        </section>
+
+        <section>
+            <h2>BOTONES</h2>
+            <hr><br>
+
+            <!--input type="button-->
+            <!--Funcionalidad dada por javascript, a diferencia de submit que envia datos al servidor-->
+            <input type="button" value="Boton">
+            <br><br>
+            <!--button alert!-->
+            <button type="button" onclick="alert('¡Has hecho clic en el botón!')" value="Clic">
+                Haz clic!
+            </button>
+            <br><br>
+
+            <!--input type submit-->
+            <input type="submit" value="Enviar">
+            <!--input type="reset-->
+            <input type="reset" value="Borrar datos">
+            <br><br>
+
+            <!--------------------------- SUBMIT Y RESET CON IMAGENES------------------------->
+
+            <!--input type image (como submit) -->
+            <input type="image" src="img/enviar_avion2.png" alt="Enviar" width="50" height="50">
+            <!-- Reset con imagenes no funciona con input, debe ser con button-->
+            <!--<button type="reset"><img src="img/delete.png" alt="Borrar" width="50" height="50"></button><br><br> asi salen diferentes, 
+            hay que quitarle estilos para que aparzcan igual, o cambiar el type image por type button-->
+            <button type="reset" style="background: none; border: none; padding: 0; cursor: pointer;">
+                <img src="img/basura.png" alt="Borrar" width="55" height="55">
+            </button><br><br>
+
+        </section>
+    </form>
+    
+</body>
+</html>
